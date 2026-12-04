@@ -1,69 +1,102 @@
-import Image from "next/image";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import RecapFlow from "@/components/RecapFlow";
+import SampleCard from "@/components/SampleCard";
+import { HeroCounter, Trending } from "@/components/LiveCounter";
+import { SponsorBanner } from "@/components/Monetize";
+
+const STEPS = [
+  { n: "1", t: "Screenshot your Recap", d: "YouTube app → You → Your Recap, or youtube.com/recap. Grab the Top Fan and Top Interests cards." },
+  { n: "2", t: "Drop it here", d: "We read the names on your phone. Nothing is uploaded. Fix anything we misread." },
+  { n: "3", t: "Meet your twin", d: "The person whose YouTube year overlaps yours the most, plus how many of your creators' other Top Fans are here." },
+];
+
+const FAQ = [
+  {
+    q: "Is my screenshot uploaded?",
+    a: "No. The text is read inside your browser. Only the list of creators and topics you confirm is saved, so other people can match with you.",
+  },
+  {
+    q: "Do I need to log in to YouTube?",
+    a: "No login, ever. We never touch your Google or YouTube account.",
+  },
+  {
+    q: "How is the match % worked out?",
+    a: "We compare your Recap with everyone else's. Shared creators, topics, artists and podcasts count, and a shared Top Fan badge counts triple.",
+  },
+  {
+    q: "My twin hasn't shown up yet",
+    a: "Your twin updates live as more people join. Bookmark your result page or share your match link and check back later.",
+  },
+  {
+    q: "Is this made by YouTube?",
+    a: "No. It's an independent fan project and not affiliated with YouTube or Google.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <SiteHeader />
+      <main className="flex-1">
+        <section className="mx-auto grid max-w-[1120px] items-center gap-12 px-5 pb-16 pt-6 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_1fr] lg:pt-12">
+          <div>
+            <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.16em] text-accent">
+              YouTube Recap 2026 · free · no login
+            </p>
+            <h1 className="animate-rise mt-5 text-[44px] font-extrabold leading-[0.98] tracking-[-0.045em] [animation-delay:60ms] sm:text-[64px]">
+              Somewhere out there, someone watched <span className="text-accent">exactly</span> what you watched.
+            </h1>
+            <p className="animate-rise mt-5 max-w-[540px] text-[17px] leading-relaxed text-muted [animation-delay:120ms]">
+              Drop your YouTube Recap. We&rsquo;ll find your <strong className="text-fg">Recap Twin</strong> and show you how many of your
+              creator&rsquo;s other Top Fans are here.
+            </p>
+            <div className="animate-rise mt-7 [animation-delay:180ms]">
+              <RecapFlow />
+            </div>
+            <div className="mt-6 space-y-4">
+              <HeroCounter />
+              <Trending />
+            </div>
+          </div>
+          <div className="hidden lg:block">
+            <SampleCard />
+          </div>
+        </section>
+
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <SponsorBanner />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <section className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8" aria-labelledby="how">
+          <h2 id="how" className="text-2xl font-extrabold tracking-tight">Takes 20 seconds</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+            {STEPS.map((s) => (
+              <li key={s.n} className="rounded-2xl border border-line bg-surface p-5">
+                <span className="grid size-8 place-items-center rounded-lg bg-accent text-sm font-extrabold text-white">{s.n}</span>
+                <p className="mt-4 font-semibold">{s.t}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{s.d}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mx-auto max-w-[760px] px-5 pb-20 sm:px-8" aria-labelledby="faq">
+          <h2 id="faq" className="text-2xl font-extrabold tracking-tight">Questions</h2>
+          <div className="mt-5 divide-y divide-line rounded-2xl border border-line bg-surface">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group px-5 py-4 [&_summary]:cursor-pointer">
+                <summary className="flex items-center justify-between font-medium marker:content-none">
+                  {f.q}
+                  <span className="text-muted transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }
