@@ -51,6 +51,8 @@ export interface Twin {
 export interface SiteStats {
   total: number;
   today: number;
+  visits?: number;
+  visitsToday?: number;
   trending: { name: string; count: number }[];
 }
 

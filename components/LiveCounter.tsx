@@ -1,11 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type { SiteStats } from "@/lib/recap";
 
 let shared: Promise<SiteStats | null> | null = null;
+
+/** Count this visit once per browser session, before reading stats so the number includes you. */
+async function countVisit() {
+  try {
+    if (sessionStorage.getItem("rt:v")) return;
+    sessionStorage.setItem("rt:v", "1");
+    await fetch("/api/visit", { method: "POST" });
+  } catch {
+    /* private mode / offline: just don't count */
+  }
+}
+
 function loadStats(): Promise<SiteStats | null> {
-  shared ??= fetch("/api/stats")
+  shared ??= countVisit().then(() => fetch("/api/stats"))
     .then((r) => r.json())
     .then((j) => (j.enabled ? (j.site as SiteStats) : null))
     .catch(() => null);
@@ -46,7 +59,7 @@ function useCountUp(target: number) {
 export function CounterPill() {
   const s = useSiteStats();
   const n = useCountUp(s?.total ?? 0);
-  if (!s || s.total < 1) return null;
+  if (!s || s.total < MIN_TWINS) return null;
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] text-muted">
       <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-success" />
@@ -90,6 +103,46 @@ export function Trending() {
           <span className="text-accent">★</span> {t.name} <span className="text-muted tabular-nums">{t.count}</span>
         </span>
       ))}
+    </div>
+  );
+}
+
+// Real numbers only. Below these, the banner shows a launch message instead of a small count.
+const MIN_VISITS = 100;
+const MIN_TWINS = 25;
+
+/** Full-width strip at the very top of every page: visitors + twins found. */
+export function TopBanner() {
+  const s = useSiteStats();
+  const live = Boolean(s && (s.visits ?? 0) >= MIN_VISITS);
+  const visits = useCountUp(live ? (s?.visits ?? 0) : 0);
+  const twins = useCountUp(live ? (s?.total ?? 0) : 0);
+  return (
+    <div className="relative z-10 h-9 w-full border-b border-accent/20 bg-[linear-gradient(90deg,rgba(240,68,78,0.10),rgba(240,68,78,0.22),rgba(240,68,78,0.10))]">
+      <div className={`mx-auto flex h-full max-w-[1120px] items-center justify-center gap-2 px-4 text-[13px] transition-opacity duration-500 sm:gap-3 ${s !== null ? "opacity-100" : "opacity-0"}`} aria-live="polite">
+        <span aria-hidden className="size-2 shrink-0 animate-pulse rounded-full bg-success shadow-[0_0_8px_#70c99a]" />
+        {!live ? (
+          <span className="truncate">
+            <strong className="font-extrabold">🚀 Just launched for YouTube Recap 2026</strong>
+            <span className="text-fg/80"> · be one of the first to find your twin</span>
+          </span>
+        ) : (
+        <span className="truncate">
+          <strong className="font-extrabold tabular-nums">{visits.toLocaleString("en-US")}</strong>
+          <span className="text-fg/80"> people have visited</span>
+          {(s?.total ?? 0) >= MIN_TWINS && (
+            <>
+              <span className="text-fg/40"> · </span>
+              <strong className="font-extrabold tabular-nums">{twins.toLocaleString("en-US")}</strong>
+              <span className="text-fg/80"> found their twin</span>
+            </>
+          )}
+        </span>
+        )}
+        <Link href="/" className="hidden shrink-0 font-semibold text-accent hover:underline sm:inline">
+          Find yours →
+        </Link>
+      </div>
     </div>
   );
 }
